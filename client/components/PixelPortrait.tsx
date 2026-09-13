@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "@/i18n";
 
 const SOURCE = "/images/Confident Young Man in Black Suit-remove.png";
+// Same 1254x1254 framing as SOURCE, revealed under the pointer as an "x-ray" spotlight.
+// Head was scaled 0.9x and re-positioned so the eyes, glasses and mouth sit on SOURCE's.
+const ROBOT_SOURCE = "/images/me-robot-aligned.webp";
 const COLUMNS = 6;
 const ROWS = 8;
 const TILE_DURATION_MS = 720;
@@ -59,8 +62,51 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
     return () => clearTimeout(timer);
   }, [phase]);
 
+  // X-ray reveal: only after the pixel intro finishes, so the two effects never overlap.
+  const xrayEnabled = phase === "done";
+  const frameRef = useRef(0);
+  const pointRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
+
+  const moveXray = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const el = portraitRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    pointRef.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    if (frameRef.current) return;
+    // Write CSS variables directly (no React state) at most once per frame.
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = 0;
+      el.style.setProperty("--pf-xray-x", `${pointRef.current.x}px`);
+      el.style.setProperty("--pf-xray-y", `${pointRef.current.y}px`);
+    });
+  };
+
+  const showXray = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!xrayEnabled) return;
+    moveXray(event);
+    portraitRef.current?.classList.add("is-xray");
+  };
+
+  const hideXray = () => portraitRef.current?.classList.remove("is-xray");
+
   return (
-    <div ref={portraitRef} className={`pf-pixel-portrait${phase !== "done" && !motionDisabled ? " is-pixelating" : ""}${phase === "revealing" && !motionDisabled ? " is-revealing" : ""}`}>
+    <div
+      ref={portraitRef}
+      className={`pf-pixel-portrait${phase !== "done" && !motionDisabled ? " is-pixelating" : ""}${phase === "revealing" && !motionDisabled ? " is-revealing" : ""}`}
+      onPointerEnter={(event) => event.pointerType === "mouse" && showXray(event)}
+      onPointerDown={(event) => event.pointerType !== "mouse" && showXray(event)}
+      onPointerMove={(event) => {
+        if (!xrayEnabled) return;
+        // Pointer may already be resting on the portrait when the intro finishes.
+        if (event.pointerType === "mouse") showXray(event);
+        else moveXray(event);
+      }}
+      onPointerLeave={hideXray}
+      onPointerUp={(event) => event.pointerType !== "mouse" && hideXray()}
+      onPointerCancel={hideXray}
+    >
       <img
         className="pf-pixel-portrait-image"
         src={SOURCE}
@@ -70,6 +116,18 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
         fetchPriority="high"
         onLoad={() => setImageLoaded(true)}
       />
+      {xrayEnabled && (
+        <img
+          className="pf-pixel-portrait-robot"
+          src={ROBOT_SOURCE}
+          alt=""
+          aria-hidden="true"
+          width="960"
+          height="1280"
+          decoding="async"
+          draggable={false}
+        />
+      )}
       {phase === "revealing" && !motionDisabled && (
         <div className="pf-pixel-portrait-grid" aria-hidden="true">
           {tiles.map(({ index, row, col, delay }) => (
