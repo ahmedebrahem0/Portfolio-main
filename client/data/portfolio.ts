@@ -75,7 +75,7 @@ export const projects = [
     },
     {
       title: "El-Hattab Furniture Store",
-      image: "/images/elhatab.png",
+      image: "/images/elhattab.png",
       description:
         "Built and maintained an Arabic RTL storefront from product discovery to checkout. Used feature-based architecture to keep store and account flows organized, then delivered OTP login, API integration, SEO metadata, and responsive layouts.",
       technologies: [
