@@ -5,7 +5,7 @@ import { T, useTranslation } from "@/i18n";
 const NotFound = () => {
   const location = useLocation();
   const { locale } = useTranslation();
-
+// 
   useEffect(() => {
     console.error(
       "404 Error: User attempted to access non-existent route:",
