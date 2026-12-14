@@ -34,6 +34,7 @@ export function ExperienceTimeline({ motionDisabled }: { motionDisabled: boolean
 
     const journey = timeline.closest<HTMLElement>(".pf-journey");
     const entries = Array.from(timeline.querySelectorAll<HTMLElement>(".pf-career-entry"));
+    const nodes = entries.map((entry) => entry.querySelector<HTMLElement>(".pf-career-node"));
     let measureFrame = 0;
     let scrollFrame = 0;
     let disposed = false;
@@ -59,13 +60,16 @@ export function ExperienceTimeline({ motionDisabled }: { motionDisabled: boolean
         }
         progressLength = (lo + hi) / 2;
       }
+      // Read every node position before writing any style, so a frame costs one layout.
+      const distances = nodes.map((node) => {
+        const rect = node?.getBoundingClientRect();
+        return rect ? rect.top + rect.height / 2 - marker : null;
+      });
       fill.style.strokeDashoffset = `${Math.max(0, length - progressLength)}`;
       journey?.classList.toggle("is-timeline-complete", length > 0 && progressLength >= length - 0.5);
-      entries.forEach((entry) => {
-        const node = entry.querySelector<HTMLElement>(".pf-career-node");
-        if (!node) return;
-        const nodeRect = node.getBoundingClientRect();
-        const distance = nodeRect.top + nodeRect.height / 2 - marker;
+      entries.forEach((entry, index) => {
+        const distance = distances[index];
+        if (distance === null) return;
         const charge = motionDisabled || prefersReduced ? 1 : Math.max(0, Math.min(1, 1 - distance / 170));
         entry.style.setProperty("--node-charge", String(charge));
         if (motionDisabled || prefersReduced) {

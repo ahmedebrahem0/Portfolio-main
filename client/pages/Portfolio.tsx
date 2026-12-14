@@ -34,6 +34,7 @@ import {
 import { skillGroups } from "@/data/skills";
 import "./portfolio.css";
 import { responsiveImage } from "@/lib/images";
+import { useStagedMount } from "@/hooks/use-staged-mount";
 const email = "ahmed.ebrahem.ebdelazem@gmail.com";
 const whatsapp = "https://wa.me/201099491558";
 
@@ -282,7 +283,7 @@ function ProjectHelix({ reduced, motionDisabled }: { reduced: boolean; motionDis
                   opacity:
                     Math.abs(d) > 2.4
                       ? 0
-                      : Math.max(0.12, 1 - Math.abs(d) * 0.32),
+                      : Math.max(0.12, 1 - Math.abs(d) * 0.24),
                   zIndex: 20 - Math.round(Math.abs(d) * 4),
                   pointerEvents: "auto",
                   visibility: Math.abs(d) > 2.5 ? "hidden" : "visible",
@@ -565,6 +566,7 @@ export default function Portfolio() {
       () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
   const page = useRef<HTMLDivElement>(null);
+  const stage = useStagedMount(6);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     // React renders the section after the browser's initial fragment-scroll pass.
@@ -649,7 +651,7 @@ export default function Portfolio() {
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
-  }, [paused, reduced]);
+  }, [paused, reduced, stage]);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(media.matches);
@@ -665,7 +667,7 @@ export default function Portfolio() {
       { threshold: 0.08 },
     );
     page.current
-      ?.querySelectorAll(".pf-reveal")
+      ?.querySelectorAll(".pf-reveal:not(.is-visible)")
       .forEach((e) => reveals.observe(e));
     const motion = new IntersectionObserver(
       (entries) =>
@@ -682,7 +684,7 @@ export default function Portfolio() {
       reveals.disconnect();
       motion.disconnect();
     };
-  }, []);
+  }, [stage]);
   return (
     <div ref={page} className={`pf ${paused || reduced ? "pf-paused" : ""}`}>
       <a className="pf-skip" href="#main-content">
@@ -784,7 +786,7 @@ export default function Portfolio() {
             </button>
           </div>
         </section>
-        <section id="about" className="pf-about pf-wrap">
+        {stage >= 1 && <section id="about" className="pf-about pf-wrap">
           <div className="pf-about-heading pf-reveal">
             <SectionLabel index="01"><T>SYSTEM ARCHITECTURE</T></SectionLabel>
             <h2 className="pb-3">
@@ -838,8 +840,8 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-        </section>
-        <section id="skills" className="pf-skills">
+        </section>}
+        {stage >= 2 && <section id="skills" className="pf-skills">
           <div className="pf-wrap">
             <div className="pf-section-heading pf-reveal">
               <div>
@@ -867,12 +869,12 @@ export default function Portfolio() {
               </ul>
             </aside>
           </div>
-        </section>
-        <section id="projects" className="pf-projects">
+        </section>}
+        {stage >= 3 && <section id="projects" className="pf-projects">
           <ProjectHelix reduced={reduced} motionDisabled={paused || reduced} />
-          {classicArchive ? <><div className="pf-wrap" style={{ paddingTop: 24, textAlign: "right" }}><a href="?archive=chapters#project-archive" style={{ color: "var(--lime)", fontFamily: '"Courier New", monospace', fontSize: 12, textTransform: "uppercase" }}><T>View Project Chapters</T> <ArrowUpRight size={14} style={{ display: "inline" }} /></a></div><Archive /></> : <ProjectChapters />}
-        </section>
-        <section id="experience" className="pf-journey pf-wrap">
+          {classicArchive ? <><div className="pf-wrap" style={{ paddingTop: 24, textAlign: "right" }}><a href="?archive=chapters#project-archive" style={{ color: "var(--lime)", fontFamily: '"Courier New", monospace', fontSize: 12, textTransform: "uppercase" }}><T>View Project Chapters</T> <ArrowUpRight size={14} style={{ display: "inline" }} /></a></div><Archive /></> : stage >= 4 && <ProjectChapters />}
+        </section>}
+        {stage >= 5 && <section id="experience" className="pf-journey pf-wrap">
           <div className="pf-section-heading pf-reveal">
             <div>
               <SectionLabel index="04"><T>PROFESSIONAL EXPERIENCE</T></SectionLabel>
@@ -930,8 +932,8 @@ export default function Portfolio() {
               ))}
             </div>
           </div>
-        </section>
-        <section id="contact" className="pf-contact">
+        </section>}
+        {stage >= 6 && <section id="contact" className="pf-contact">
           <div className="pf-contact-orbit" aria-hidden="true" />
           <div className="pf-wrap">
             <SectionLabel index="05"><T>THE NEXT CHAPTER</T></SectionLabel>
@@ -980,7 +982,9 @@ export default function Portfolio() {
               </a>
             </footer>
           </div>
-        </section>
+        </section>}
+        {/* Keeps the page scrollable while later sections mount; keyed so it never counts as a shift. */}
+        {stage < 6 && <div key={`pending-${stage}`} aria-hidden="true" style={{ minHeight: "100vh" }} />}
       </main>
     </div>
   );

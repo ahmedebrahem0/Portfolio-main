@@ -136,6 +136,7 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
           aria-hidden="true"
           width="960"
           height="1280"
+          fetchPriority="low"
           decoding="async"
           draggable={false}
         />

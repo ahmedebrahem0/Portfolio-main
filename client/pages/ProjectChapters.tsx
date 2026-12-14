@@ -54,11 +54,16 @@ export function ProjectChapters() {
     let target = 0;
     let displayed = 0;
     let lastTime = 0;
+    // Measured on resize only: reading these per frame forces a layout after every write.
+    let travels: number[] = [];
+    const measure = () => {
+      travels = trackRefs.current.map((track) =>
+        track?.parentElement ? Math.max(0, track.scrollWidth - track.parentElement.clientWidth) : 0);
+    };
     const draw = (progress: number) => {
       trackRefs.current.forEach((track, index) => {
-        const viewport = track?.parentElement;
-        if (!track || !viewport) return;
-        const travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
+        if (!track) return;
+        const travel = travels[index] ?? 0;
         track.style.transform = `translate3d(${index === 0 ? -travel * progress : -travel * (1 - progress)}px, 0, 0)`;
       });
       if (progressRef.current) progressRef.current.style.width = `${progress * 100}%`;
@@ -81,17 +86,17 @@ export function ProjectChapters() {
       target = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
       if (!frame) frame = requestAnimationFrame(tick);
     };
-    const observer = new ResizeObserver(request);
+    const remeasure = () => { measure(); request(); };
+    const observer = new ResizeObserver(remeasure);
     observer.observe(section);
     trackRefs.current.forEach((track) => { if (track) observer.observe(track); });
-    request();
     window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
+    window.addEventListener("resize", remeasure);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", request);
-      window.removeEventListener("resize", request);
+      window.removeEventListener("resize", remeasure);
     };
   }, [pinned]);
 

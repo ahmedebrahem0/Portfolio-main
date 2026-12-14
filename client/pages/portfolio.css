@@ -1,3 +1,6 @@
+/* Weights 400 and 600 only. Each extra "Segoe UI" face adds ~100ms to the first layout on Windows;
+   500-600 already render as the same Semibold face there. */
+.pf strong, .pf b { font-weight: 600; }
 .pf {
   --ink: #0b0e10;
   --surface: #101518;
@@ -104,9 +107,9 @@
 .pf-intro-right > .pf-hero-socials > a:nth-child(3) { animation-delay: 1.31s; }
 .pf-intro-right > .pf-hero-socials > a:nth-child(4) { animation-delay: 1.43s; }
 .pf-paused :is(.pf-intro-left, .pf-intro-right) * { animation: none; }
-.pf .pf-hero h1 { font-size: clamp(48px, 5.2vw, 78px); font-weight: 650; letter-spacing: -3px; line-height: 1.05; margin: 18px 0 25px; }
+.pf .pf-hero h1 { font-size: clamp(48px, 5.2vw, 78px); font-weight: 600; letter-spacing: -3px; line-height: 1.05; margin: 18px 0 25px; }
 .pf-hero h1 > span { color: var(--lime); }
-.pf-hero-role { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; }
+.pf-hero-role { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
 .pf-hero-role svg { color: var(--lime); }
 .pf-hero-description { color: #bac3c1; font-size: 16px; margin-top: 18px; max-width: 320px; }
 .pf .pf-hero-actions { flex-wrap: wrap; gap: 12px 22px; margin-top: 27px; }
@@ -155,7 +158,8 @@
 .pf-inline-icon { display: inline-flex; align-items: center; gap: 8px; }
 @keyframes pf-enter-left { from { opacity: 0; transform: translateX(-45px); } to { opacity: 1; transform: none; } }
 @keyframes pf-enter-right { from { opacity: 0; transform: translateX(45px); } to { opacity: 1; transform: none; } }
-@keyframes pf-portrait-enter { from { opacity: 0; transform: translateY(35px) scale(.97); } to { opacity: 1; transform: none; } }
+/* Starts above 0 so the portrait counts as painted (LCP) at once, not when the animation ends. */
+@keyframes pf-portrait-enter { from { opacity: .15; transform: translateY(35px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes pf-tech-float { to { transform: translateY(-12px) rotate(5deg); } }
 .pf * {
   box-sizing: border-box;
@@ -278,7 +282,7 @@
 .pf-brand {
   font-size: 39px;
   letter-spacing: -4px;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   line-height: 1;
@@ -1177,7 +1181,7 @@
 }
 .pf-big-counter {
   font-size: 48px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -3px;
 }
 .pf-big-counter small {
@@ -1303,8 +1307,8 @@
 .pf-command-visual-label { position: absolute; z-index: 1; bottom: 13px; left: 21px; padding: 6px 9px; background: #0d1614da; color: #e5f0dd; }
 .pf-command-content { padding: 24px 26px 25px; }
 .pf-command-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.pf-command-title-row h4 { max-width: 680px; font-size: clamp(24px, 2.6vw, 39px); line-height: 1.1; letter-spacing: -.045em; font-weight: 550; }
-.pf-command-large-number { color: #c9f66f26; font-size: clamp(54px, 6vw, 92px); line-height: .8; letter-spacing: -.09em; font-weight: 650; }
+.pf-command-title-row h4 { max-width: 680px; font-size: clamp(24px, 2.6vw, 39px); line-height: 1.1; letter-spacing: -.045em; font-weight: 600; }
+.pf-command-large-number { color: #c9f66f26; font-size: clamp(54px, 6vw, 92px); line-height: .8; letter-spacing: -.09em; font-weight: 600; }
 .pf-command-content > p { max-width: 740px; margin-top: 16px; color: #bac8bd; font-size: 14px; line-height: 1.55; }
 .pf-command-content .pf-tags { margin: 17px 0 20px; gap: 6px; }
 .pf-command-content .pf-tags > span { padding: 5px 7px; font-size: 11px; }
@@ -1441,13 +1445,13 @@
   border-bottom: 1px solid var(--line);
 }
 .pf-ai-workflow-heading { min-width: 0; }
-.pf-ai-workflow-heading h3 { margin: 9px 0 0; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -.035em; }
+.pf-ai-workflow-heading h3 { margin: 9px 0 0; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; font-weight: 600; letter-spacing: -.035em; }
 .pf-ai-workflow-heading h3 em { color: var(--lime); font-style: normal; }
 .pf-ai-tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pf-ai-tools li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 39px; margin: 0; padding: 6px 8px 6px 7px; border: 1px solid #78907a40; background: #151d1b; color: #e6ede7; font-size: 11px; line-height: 1.2; white-space: nowrap; transition: border-color .22s ease, background-color .22s ease, transform .22s ease; }
 .pf .pf-ai-tools li::before { content: none; }
 .pf-ai-tools li:hover { border-color: #baf2799e; background: #1c2821; transform: translateY(-2px); }
-.pf-ai-mark { display: inline-grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border-radius: 5px; background: #26312b; color: #fff; font: 700 15px/1 Arial, sans-serif; letter-spacing: -.08em; }
+.pf-ai-mark { display: inline-grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border-radius: 5px; background: #26312b; color: #fff; font: 600 15px/1 Arial, sans-serif; letter-spacing: -.08em; }
 .pf-ai-mark img { display: block; width: 17px; height: 17px; object-fit: contain; }
 .pf-ai-mark-openai { background: #10a37f; }
 .pf-ai-mark-anthropic { background: #392820; }
@@ -1536,7 +1540,7 @@
   color: var(--lime);
   font-family: "Courier New", monospace;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .12em;
   line-height: 1;
   white-space: nowrap;
@@ -2310,7 +2314,7 @@
   font-family: "Segoe UI", Helvetica, sans-serif !important;
   font-size: 13px !important; letter-spacing: .25px; line-height: 1.5;
 }
-.pf em { font-family: inherit; font-style: normal; font-weight: 500; }
+.pf em { font-family: inherit; font-style: normal; font-weight: 600; }
 .pf :is(.pf-button,.pf-text-link,.pf-project-links a,.pf-skill-selectors button,.pf-filter button,
 .pf-personal,.pf-about-facts > div > span,.pf-orbit-tech span,.pf-tags > span,
 .pf-footer p,.pf-footer > div) { font-size: 13px; }
@@ -2337,7 +2341,7 @@
   color: #abb9b2;
   font-family: "Segoe UI", Helvetica, sans-serif;
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -2466,7 +2470,7 @@
   font-size: clamp(28px, 2.8vw, 40px);
   line-height: 1.25;
   letter-spacing: -.9px;
-  font-weight: 500;
+  font-weight: 600;
   max-width: 760px;
 }
 @media (min-width: 800px) {
@@ -2476,7 +2480,7 @@
     white-space: nowrap;
   }
 }
-.pf h2 em { font-size: inherit; font-weight: 500; }
+.pf h2 em { font-size: inherit; font-weight: 600; }
 .pf .pf-intro-right h2 { font-size: clamp(24px, 2vw, 28px); margin: 15px 0; letter-spacing: -.5px; }
 .pf .pf-label { margin-bottom: 16px; }
 .pf .pf-about-heading { margin-bottom: 36px; }
@@ -2495,7 +2499,7 @@
 
 /* The same scroll-driven helix on touch screens, composed for a narrow viewport. */
 @media (max-width: 799px) {
-  .pf .pf-helix-linear .pf-work-heading h2 { font-size: clamp(17px, 4.8vw, 23px); font-weight: 700; letter-spacing: -.75px; white-space: nowrap; }
+  .pf .pf-helix-linear .pf-work-heading h2 { font-size: clamp(17px, 4.8vw, 23px); font-weight: 600; letter-spacing: -.75px; white-space: nowrap; }
   .pf .pf-helix-linear .pf-work-heading .pf-label { margin-bottom: 8px; }
   .pf #projects { scroll-margin-top: 0; }
   .pf .pf-helix-section:not(.pf-helix-linear) { height: 620svh; }
@@ -2507,7 +2511,7 @@
   .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-heading h2 { font-size: 25px; letter-spacing: -.6px; }
   .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-heading { flex-wrap: wrap; }
   .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-heading > div:first-child { width: 100%; min-width: 0; }
-  .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-heading h2 { font-size: clamp(17px, 4.8vw, 23px); font-weight: 700; letter-spacing: -.75px; white-space: nowrap; }
+  .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-heading h2 { font-size: clamp(17px, 4.8vw, 23px); font-weight: 600; letter-spacing: -.75px; white-space: nowrap; }
   .pf .pf-helix-section:not(.pf-helix-linear) .pf-work-intro { display: none; }
   .pf-helix-section:not(.pf-helix-linear) .pf-card-top .pf-showcase-status { font-size: 9px !important; letter-spacing: .5px; }
   .pf-helix-section:not(.pf-helix-linear) .pf-project-stage {
@@ -2579,7 +2583,7 @@
 }
 .pf-signal-primary {
   font-size: 1.055em;
-  font-weight: 650;
+  font-weight: 600;
   --signal-settle-color: #d9ff8d;
   --signal-settle-glow:
     0 0 2px rgba(217, 255, 141, .66),
@@ -2703,7 +2707,7 @@
 .pf .pf-orbit-tech.is-active { background: #263629; border-color: var(--lime); box-shadow: 0 0 0 4px #c9f66f1a, 0 0 22px #c9f66f90, inset 0 0 18px #c9f66f20; }
 .pf .pf-orbit-tech.is-active span { color: var(--lime); text-shadow: 0 0 9px #c9f66f80; }
 .pf .pf-orbit-tech span { width: max-content; max-width: 108px; white-space: normal; text-align: center; line-height: 1.2; }
-.pf .pf-orbit-mark { font: 700 17px/1 "Courier New", monospace; letter-spacing: -.06em; color: var(--tech-color); }
+.pf .pf-orbit-mark { font: 600 17px/1 "Courier New", monospace; letter-spacing: -.06em; color: var(--tech-color); }
 .pf .pf-skill-readout { min-height: 170px; animation: pf-skill-enter .42s ease both; }
 .pf .pf-skill-readout p { max-width: 400px; font-size: 15px; line-height: 1.65; color: #b9c7bf; }
 .pf .pf-skill-count { color: var(--lime); margin-left: 12px; }
@@ -2723,7 +2727,7 @@
 .pf .pf-nav nav > a.is-active svg { color: var(--lime); filter: drop-shadow(0 0 6px #c9f66f8c); }
 .pf .pf-nav nav > a.is-active::after { transform: scaleX(1); }
 .pf .pf-nav nav > a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.pf .pf-language-switch { display: inline-flex; align-items: center; margin-inline-start: 16px; padding: 9px 5px; color: var(--lime); font: 700 11px/1 "Courier New", monospace; white-space: nowrap; text-decoration: none; }
+.pf .pf-language-switch { display: inline-flex; align-items: center; margin-inline-start: 16px; padding: 9px 5px; color: var(--lime); font: 600 11px/1 "Courier New", monospace; white-space: nowrap; text-decoration: none; }
 .pf .pf-language-switch span { color: var(--muted); }
 .pf .pf-language-switch:hover { color: var(--cream); }
 .pf .pf-language-switch:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
@@ -2817,7 +2821,7 @@
   .pf .pf-orbit-arm, .pf .pf-orbit-tech { animation: none !important; }
 }
 
-.pf .pf-orbit-core strong { color: var(--lime); font: 700 17px/1 "Courier New", monospace; }
+.pf .pf-orbit-core strong { color: var(--lime); font: 600 17px/1 "Courier New", monospace; }
 .pf .pf-orbit-core span { white-space: nowrap; }
 @media (max-width: 799px) {
   /* Generous invisible targets; the visible logo tiles remain separated. */
@@ -2849,7 +2853,7 @@
 
 .pf-skill-groups { display: grid; gap: 22px; }
 .pf-skill-group { display: grid; gap: 10px; }
-.pf-skill-group-title { font: 700 11px/1 "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.pf-skill-group-title { font: 600 11px/1 "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
 .pf-skill-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pf-skill-chips li { display: inline-flex; align-items: center;padding: 12px 18px; border: 1px solid var(--line); background: #ffffff05; color: #c4d0c9; font-size: 14px; transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .2s ease; }
 .pf-skill-chips li:hover { border-color: var(--tech-color); background: #25342b; color: #fff; transform: translateY(-2px); }
@@ -2930,8 +2934,4 @@
 @media (max-width: 799px) { .pf .pf-foundations > #education::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pf .pf-foundations::after, .pf .pf-foundations > #education::before { transition: none; } }
 
-.pf .pf-year-end { color: #fff; font-size: 1em; font-weight: 700; }
-
-/* Perf: skip style/layout/paint of below-the-fold sections until they near the viewport.
-   Scroll-driven sections (#projects) are excluded: their scroll math needs real heights. */
-.pf-about, .pf-skills, .pf-journey, .pf-contact { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.pf .pf-year-end { color: #fff; font-size: 1em; font-weight: 600; }

@@ -2,7 +2,7 @@
 .arch-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 7px; }
 .arch-heading-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #6d815746; color: var(--lime); background: #c9f66f0a; }
 .arch-kicker { display: block; color: var(--lime); font: 10px "Courier New", monospace; letter-spacing: 2px; margin-bottom: 4px; }
-.arch-heading h3 { color: var(--cream); font-size: 23px; font-weight: 500; letter-spacing: -.7px; line-height: 1.1; }
+.arch-heading h3 { color: var(--cream); font-size: 23px; font-weight: 600; letter-spacing: -.7px; line-height: 1.1; }
 .arch-heading h3 span { color: var(--lime); }
 .arch-intro { color: #a9b9af; font-size: 13px; margin: 0 0 21px 56px; }
 .arch-projects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding-bottom: 8px; margin-bottom: 2px; }
@@ -60,7 +60,7 @@
 .arch-folder-slate { --folder-color: #9baebb; }
 .arch-chevron { color: #9aaa9c; flex: none; }
 .arch-file { color: #a9b9af; }
-.arch-file-icon { width: 17px; height: 17px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; font: 8px/1 "Courier New", monospace; font-weight: 800; letter-spacing: -.5px; }
+.arch-file-icon { width: 17px; height: 17px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; font: 8px/1 "Courier New", monospace; font-weight: 600; letter-spacing: -.5px; }
 .arch-file-ts, .arch-file-tsx { background: #16679f; color: #e6f6ff; }
 .arch-file-js, .arch-file-jsx { background: #e2cc42; color: #222526; }
 .arch-file-tsx, .arch-file-jsx { border: 1px solid #61d8e8; color: #e5ffff; background: #17617c; font-size: 8px; letter-spacing: -.7px; }
