@@ -52,7 +52,7 @@ export const skillCategories = {
 export const projects = [
     {
       title: "YUMA Furniture E-Commerce Platform",
-      image: "/images/yuma.png",
+      image: "/images/opt/yuma-960.webp",
       description:
         "Owned a live Next.js 16 storefront serving real customers. Built OTP authentication, synchronized guest and user carts and wishlists with RTK Query, and created reusable metadata components for SEO. Improved error handling across live releases.",
       technologies: [
@@ -75,7 +75,7 @@ export const projects = [
     },
     {
       title: "El-Hattab Furniture Store",
-      image: "/images/elhattab.png",
+      image: "/images/opt/elhattab-960.webp",
       description:
         "Built and maintained an Arabic RTL storefront from product discovery to checkout. Used feature-based architecture to keep store and account flows organized, then delivered OTP login, API integration, SEO metadata, and responsive layouts.",
       technologies: [
@@ -98,7 +98,7 @@ export const projects = [
     },
     {
       title: "Logistics & Shipping Management System",
-      image: "/images/ShippingSystem_1.png",
+      image: "/images/opt/shippingsystem-1-960.webp",
       description:
         "Engineered a logistics platform with role-based experiences for Admin, Employee, Merchant, and Delivery. Modeled the order lifecycle and authorization rules with TypeScript, custom RBAC, dynamic forms, and analytics dashboards. Improved performance with Next.js Server Components and a 100/100 Lighthouse score.",
       technologies: [
@@ -118,7 +118,7 @@ export const projects = [
   },
   {
     title: "EduSystem — School Management",
-    image: "/images/EduSystem.png",
+    image: "/images/opt/edusystem-960.webp",
     description:
       "Built and maintained a full-featured school management system covering Admin, Teacher, and Student roles end-to-end — students, teachers, classes, subjects, grades, attendance, timetables, and analytics. Owned role-based access control (RBAC), dashboard architecture, data visualization.",
     technologies: [
@@ -141,7 +141,7 @@ export const projects = [
   },
     {
       title: "Truck Expenses & Trip Settlement System",
-      image: "/images/car-traffic.png",
+      image: "/images/opt/car-traffic-960.webp",
       description:
         "Built an Arabic, mobile-oriented app used by a truck driver to manage trips, advances, expenses, debts, company settlements, and crew pay. Added monthly financial reports with CSV export and print support, plus validated local backups using Dexie and IndexedDB.",
       technologies: [
@@ -163,7 +163,7 @@ export const projects = [
 
     {
       title: "E-Commerce Platform",
-      image: "/images/E-Commerce Platform.png",
+      image: "/images/opt/e-commerce-platform-960.webp",
       description:
         "Developed and deployed a fully functional e-commerce application using React, Context API, Redux and Tailwind CSS. Handled API integration for product management, user authentication, and payment processing. Optimized user experience with responsive design and interactive features.",
       technologies: [
@@ -182,7 +182,7 @@ export const projects = [
     },
     {
       title: "Product Management System",
-      image: "/images/ProductManagement.png",
+      image: "/images/opt/productmanagement-960.webp",
       description:
         "Developed a React product management system with CRUD operations. Utilized Recharts for data visualization, implemented Redux Toolkit for state management, and used local storage for persistence. Added like and cart functionality with region-based product filtering.",
       technologies: [
@@ -202,7 +202,7 @@ export const projects = [
     },
     {
       title: "Weather Forecast Application",
-      image: "/images/Weather.png",
+      image: "/images/opt/weather-960.webp",
       description:
         "Developed a real-time weather application using React, Tailwind CSS, and Open-weather API. Implemented dynamic search functionality, location-based weather updates, and optimized performance with lazy loading and API response caching.",
       technologies: [
@@ -220,7 +220,7 @@ export const projects = [
     },
     {
       title: "Breast Cancer Awareness Graduation Project",
-      image: "/images/Breast.png",
+      image: "/images/opt/breast-960.webp",
       description:
         "Built a React-based platform to raise awareness about breast cancer, featuring live medical data via API integration. Implemented interactive animations, React-Toastify notifications, and secure authentication/authorization protocols with user dashboard for personalized data.",
       technologies: [
@@ -241,7 +241,7 @@ export const projects = [
 
     {
       title: "Alkohlany Business Website",
-      image: "/images/Alkohlany.png",
+      image: "/images/opt/alkohlany-960.webp",
       description:
         "A modern and responsive business website showcasing services and company information with clean UI and structured layout. Built without frameworks to demonstrate strong frontend fundamentals.",
       technologies: [
@@ -259,7 +259,7 @@ export const projects = [
     },
     {
       title: "School Website (Responsive UI)",
-      image: "/images/School.png",
+      image: "/images/opt/school-960.webp",
       description:
         "A responsive school website presenting academic information, services, and navigation with clean layout and modern design. Built without frameworks to demonstrate solid HTML, CSS, and JavaScript skills.",
       technologies: [
@@ -277,7 +277,7 @@ export const projects = [
     },
     {
       title: "Prosthetic Care Medical Website",
-      image: "/images/Prosthetic.png",
+      image: "/images/opt/prosthetic-960.webp",
       description:
         "A responsive medical website focused on prosthetic care awareness, providing structured information and user-friendly navigation. Built without frameworks to demonstrate strong fundamentals in HTML, CSS, and JavaScript.",
       technologies: [
@@ -295,7 +295,7 @@ export const projects = [
     },
     {
       title: "Simple Landing Page",
-      image: "/images/LandingPage.png",
+      image: "/images/opt/landingpage-960.webp",
       description:
         "A clean and responsive landing page designed with HTML, CSS, and Bootstrap to showcase content in a simple and structured layout. Built to demonstrate core frontend skills without frameworks.",
       technologies: [
@@ -311,7 +311,7 @@ export const projects = [
     },
     {
       title: "Bootstrap Responsive Page",
-      image: "/images/Bootstrap Responsive Page.png",
+      image: "/images/opt/bootstrap-responsive-page-960.webp",
       description:
         "A clean and responsive Bootstrap-based webpage showcasing layout and component usage with organized structure. Built with core frontend fundamentals using HTML, CSS, and Bootstrap.",
       technologies: [
@@ -328,7 +328,7 @@ export const projects = [
     },
     {
       title: "Responsive Personal Landing Page",
-      image: "/images/Responsive Personal Landing Page.png",
+      image: "/images/opt/responsive-personal-landing-page-960.webp",
       description:
         "A clean and responsive landing page built with HTML and CSS to showcase content with a simple and modern layout. Demonstrates solid core frontend fundamentals without using frameworks.",
       technologies: [
@@ -344,7 +344,7 @@ export const projects = [
     },
     {
       title: "IEEE Organization Website (Responsive UI)",
-      image: "/images/IEEEOrganization.png",
+      image: "/images/opt/ieeeorganization-960.webp",
       description:
         "A clean and responsive organization website built to showcase information about IEEE activities and sections. Built with HTML, CSS, and Bootstrap to demonstrate strong core frontend fundamentals.",
       technologies: [
@@ -362,7 +362,7 @@ export const projects = [
 
     {
       title: "Task Management App",
-      image: "/images/TaskManagement.png",
+      image: "/images/opt/taskmanagement-960.webp",
       description:
         "Collaborative task management app with real-time updates, drag-and-drop tasks, and team features. Built with TypeScript, Redux Toolkit, and Socket.io for seamless multi-user experience.",
       technologies: [

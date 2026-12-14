@@ -61,7 +61,7 @@
 .arch-chevron { color: #9aaa9c; flex: none; }
 .arch-file { color: #a9b9af; }
 .arch-file-icon { width: 17px; height: 17px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; font: 8px/1 "Courier New", monospace; font-weight: 800; letter-spacing: -.5px; }
-.arch-file-ts, .arch-file-tsx { background: #1875ba; color: #e6f6ff; }
+.arch-file-ts, .arch-file-tsx { background: #16679f; color: #e6f6ff; }
 .arch-file-js, .arch-file-jsx { background: #e2cc42; color: #222526; }
 .arch-file-tsx, .arch-file-jsx { border: 1px solid #61d8e8; color: #e5ffff; background: #17617c; font-size: 8px; letter-spacing: -.7px; }
 .arch-file-jsx { border-color: #e2cc42; color: #fff4a8; background: #646020; }

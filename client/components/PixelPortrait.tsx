@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "@/i18n";
 
-const SOURCE = "/images/Confident Young Man in Black Suit-remove.png";
+const SOURCE = "/images/opt/portrait-800.webp";
+const SOURCE_SET = "/images/opt/portrait-560.webp 560w, /images/opt/portrait-800.webp 800w";
 // Same 1254x1254 framing as SOURCE, revealed under the pointer as an "x-ray" spotlight.
 // Head was scaled 0.9x and re-positioned so the eyes, glasses and mouth sit on SOURCE's.
-const ROBOT_SOURCE = "/images/me-robot-aligned.webp";
+const ROBOT_SOURCE = "/images/opt/portrait-robot-800.webp";
+const ROBOT_SOURCE_SET = "/images/opt/portrait-robot-560.webp 560w, /images/opt/portrait-robot-800.webp 800w";
+const PORTRAIT_SIZES = "(max-width: 799px) 400px, 530px";
 const COLUMNS = 6;
 const ROWS = 8;
 const TILE_DURATION_MS = 720;
@@ -23,6 +26,8 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
   const { locale } = useTranslation();
   const [phase, setPhase] = useState<"idle" | "revealing" | "done">("idle");
   const [imageLoaded, setImageLoaded] = useState(false);
+  // Tiles reuse whichever srcset candidate the browser picked, so no second download.
+  const [loadedSource, setLoadedSource] = useState(SOURCE);
   const [inView, setInView] = useState(false);
   const portraitRef = useRef<HTMLDivElement>(null);
 
@@ -110,16 +115,23 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
       <img
         className="pf-pixel-portrait-image"
         src={SOURCE}
+        srcSet={SOURCE_SET}
+        sizes={PORTRAIT_SIZES}
         alt={locale === "ar" ? "أحمد إبراهيم" : "Ahmed Ebrahem"}
         width="960"
         height="1280"
         fetchPriority="high"
-        onLoad={() => setImageLoaded(true)}
+        onLoad={(event) => {
+          setLoadedSource(event.currentTarget.currentSrc || SOURCE);
+          setImageLoaded(true);
+        }}
       />
       {xrayEnabled && (
         <img
           className="pf-pixel-portrait-robot"
           src={ROBOT_SOURCE}
+          srcSet={ROBOT_SOURCE_SET}
+          sizes={PORTRAIT_SIZES}
           alt=""
           aria-hidden="true"
           width="960"
@@ -140,7 +152,7 @@ export function PixelPortrait({ motionDisabled }: PixelPortraitProps) {
                 "--pixel-delay": `${delay}ms`,
               } as CSSProperties}
             >
-              <img src={SOURCE} alt="" draggable={false} />
+              <img src={loadedSource} alt="" draggable={false} />
             </span>
           ))}
         </div>

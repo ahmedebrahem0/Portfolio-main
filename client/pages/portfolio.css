@@ -2931,3 +2931,7 @@
 @media (prefers-reduced-motion: reduce) { .pf .pf-foundations::after, .pf .pf-foundations > #education::before { transition: none; } }
 
 .pf .pf-year-end { color: #fff; font-size: 1em; font-weight: 700; }
+
+/* Perf: skip style/layout/paint of below-the-fold sections until they near the viewport.
+   Scroll-driven sections (#projects) are excluded: their scroll math needs real heights. */
+.pf-about, .pf-skills, .pf-journey, .pf-contact { content-visibility: auto; contain-intrinsic-size: auto 900px; }

@@ -10,7 +10,7 @@ const iconSlugs: Record<string, string> = {
 };
 
 export function AiToolIcon({ name }: AiToolIconProps) {
-  if (name === "antigravity") return <span className="pf-ai-mark pf-ai-mark-antigravity" aria-hidden="true"><img src="/brands/antigravity-icon.png" alt="" /></span>;
+  if (name === "antigravity") return <span className="pf-ai-mark pf-ai-mark-antigravity" aria-hidden="true"><img src="/brands/antigravity-icon-64.webp" alt="" width="17" height="17" loading="lazy" decoding="async" /></span>;
   const slug = iconSlugs[name];
   if (slug) return <span className={`pf-ai-mark pf-ai-mark-${slug}`} aria-hidden="true"><img src={`/brands/${slug}.svg`} alt="" /></span>;
   return null;

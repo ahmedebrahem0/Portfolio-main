@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import "./project-chapters.css";
+import { responsiveImage } from "@/lib/images";
 
 const midpoint = Math.ceil(projects.length / 2);
 const rows = [projects.slice(0, midpoint), projects.slice(midpoint).reverse()];
@@ -171,10 +172,10 @@ export function ProjectChapters() {
                     return (
                       <article className="pc-card" id={index === 2 ? "logistics-project" : undefined} key={project.title} onFocus={(event) => bringIntoView(event, rowIndex)}>
                         {project.liveDemo ? <a className={index === 11 ? "pc-card-image pc-card-image--prosthetic" : "pc-card-image"} href={project.liveDemo} {...external} aria-label={`${t("View")} ${t(project.title)} ${t("live")}`} style={{ "--pc-position": imagePositions[index] || "50% 50%" } as CSSProperties}>
-                          <img src={project.image} alt={`${t(project.title)} ${t("screenshot")}`} loading="lazy" decoding="async" />
+                          <img {...responsiveImage(project.image, "(max-width: 799px) 92vw, 640px")} alt={`${t(project.title)} ${t("screenshot")}`} loading="lazy" decoding="async" />
                           <span className="pc-card-image-action"><T>VISIT PROJECT</T> <ArrowUpRight size={16} /></span>
                         </a> : <div className="pc-card-image pc-card-image--static" style={{ "--pc-position": imagePositions[index] || "50% 50%" } as CSSProperties}>
-                          <img src={project.image} alt={`${t(project.title)} ${t("illustration")}`} loading="lazy" decoding="async" />
+                          <img {...responsiveImage(project.image, "(max-width: 799px) 92vw, 640px")} alt={`${t(project.title)} ${t("illustration")}`} loading="lazy" decoding="async" />
                         </div>}
                         <div className="pc-card-info">
                           <span className="pc-card-number">{pad(index + 1)}<small> / {pad(projects.length)}</small></span>

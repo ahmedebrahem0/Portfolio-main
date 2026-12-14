@@ -33,6 +33,7 @@ import {
 } from "@/data/portfolio";
 import { skillGroups } from "@/data/skills";
 import "./portfolio.css";
+import { responsiveImage } from "@/lib/images";
 const email = "ahmed.ebrahem.ebdelazem@gmail.com";
 const whatsapp = "https://wa.me/201099491558";
 
@@ -301,9 +302,10 @@ function ProjectHelix({ reduced, motionDisabled }: { reduced: boolean; motionDis
                       <ArrowUpRight size={15} />
                     </div>
                     <img
-                      src={p.image}
+                      {...responsiveImage(p.image, "(max-width: 799px) 92vw, 400px")}
                       alt={`${t(p.title)} ${t("interface")}`}
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="pf-card-caption">
                       <h3>{t(p.title)}</h3>
@@ -311,7 +313,7 @@ function ProjectHelix({ reduced, motionDisabled }: { reduced: boolean; motionDis
                     </div>
                   </a> : <div className="pf-card-full-link pf-card-full-link--static">
                     <div className="pf-card-top"><span>{number(i + 1)} / {number(selectedProjects.length)}</span><span className="pf-showcase-status is-production">{t(showcaseStatus(p))}</span></div>
-                    <img src={p.image} alt={`${t(p.title)} ${t("illustration")}`} loading="lazy" />
+                    <img {...responsiveImage(p.image, "(max-width: 799px) 92vw, 400px")} alt={`${t(p.title)} ${t("illustration")}`} loading="lazy" decoding="async" />
                     <div className="pf-card-caption"><h3>{t(p.title)}</h3></div>
                   </div>}
                   {linear && (
@@ -529,7 +531,7 @@ function Archive() {
           </div>
           <div key={activeProject.title} className="pf-command-channel">
             <div className="pf-command-visual">
-              <img src={activeProject.image} alt={`${t(activeProject.title)} ${t("interface screenshot")}`} loading="lazy" />
+              <img {...responsiveImage(activeProject.image, "(max-width: 799px) 92vw, 50vw")} alt={`${t(activeProject.title)} ${t("interface screenshot")}`} loading="lazy" decoding="async" />
               <span className="pf-command-visual-label"><T>VISUAL PREVIEW</T> — {number(activeIndex + 1)}</span>
             </div>
             <div className="pf-command-content">
@@ -893,7 +895,7 @@ export default function Portfolio() {
                   </span>
                   <h3>{t(e.degree)}</h3>
                   <h4 className="pf-university-name">
-                    <img src="/images/Banha-Logo.png" alt="" width="64" height="64" loading="lazy" />
+                    <img src="/images/opt/banha-logo-128.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
                     <span>{t(e.institution)}</span>
                   </h4>
                   <p>{t(e.description)}</p>
