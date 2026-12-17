@@ -68,7 +68,7 @@ function DriveMark() {
   </svg>;
 }
 const resume =
-  "https://drive.google.com/file/d/16t0WlSotfVWwBKLBUVbSYuUaUYB7amjH/view?usp=sharing?usp=sharing";
+  "https://drive.google.com/file/d/1T_yDRRm1sW4VAWBO0obtrdl7mgmXXsxz/view?usp=sharing";
 const selectedProjects = projects.filter((p) => p.featured);
 const showcaseStatus = (project: (typeof projects)[number]) =>
   "showcaseStatus" in project && project.showcaseStatus === "in-use"
